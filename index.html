@@ -12,6 +12,8 @@
 
   <meta name="theme-color" content="#090909">
 
+  <meta name="description" content="بَوح، مساحة للكلمات والخواطر والقصائد.">
+
   <title>بَوح | مساحة للكلمات</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +34,11 @@
 
 <body>
 
+  <!-- الشريط العلوي -->
+
   <header class="topbar">
 
-    <a class="brand" href="#">
+    <a class="brand" href="#home">
 
       <span class="brand-mark">ب</span>
 
@@ -42,35 +46,61 @@
 
     </a>
 
-    <nav>
+    <nav aria-label="التنقل الرئيسي">
 
       <a href="#feed">الرئيسية</a>
 
       <a href="#write">اكتب بَوحك</a>
 
+      <a href="#about">من نحن</a>
+
     </nav>
 
     <div class="account" id="account-area">
 
-      <button class="btn btn-outline" id="open-auth">دخول / حساب جديد</button>
+      <button class="btn btn-outline" id="open-auth">
+
+        دخول / حساب جديد
+
+      </button>
 
     </div>
 
   </header>
 
-  <main class="container">
+  <main class="container" id="home">
+
+    <!-- الواجهة الرئيسية -->
 
     <section class="hero">
 
       <div class="eyebrow">مساحة آمنة للكلمات</div>
 
-      <h1>بعض الكلام<br><span>يستحق أن يُقال.</span></h1>
+      <h1>
 
-      <p>رسائل، قصائد، وحِكم… شارك ما بداخلك واترك للكلمات أثرًا.</p>
+        بعض الكلام<br>
 
-      <a class="btn btn-gold" href="#write">ابدأ بالكتابة <span>←</span></a>
+        <span>يستحق أن يُقال.</span>
+
+      </h1>
+
+      <p>
+
+        رسائل، قصائد، وحِكم…
+
+        شارك ما بداخلك واترك للكلمات أثرًا.
+
+      </p>
+
+      <a class="btn btn-gold" href="#write">
+
+        ابدأ بالكتابة <span>←</span>
+
+      </a>
 
     </section>
+
+    <!-- مساحة الكتابة -->
 
     <section class="write-card" id="write">
 
@@ -90,7 +120,17 @@
 
       <form id="post-form">
 
-        <textarea id="post-content" maxlength="3000" placeholder="اكتب ما تريد قوله هنا..." required></textarea>
+        <textarea
+
+          id="post-content"
+
+          maxlength="3000"
+
+          placeholder="اكتب ما تريد قوله هنا..."
+
+          required
+
+        ></textarea>
 
         <div class="form-bottom">
 
@@ -104,15 +144,25 @@
 
           </select>
 
-          <button class="btn btn-gold" type="submit">نشر البَوح</button>
+          <button class="btn btn-gold" type="submit">
+
+            نشر البَوح
+
+          </button>
 
         </div>
 
-        <p class="hint" id="write-hint">يلزم تسجيل الدخول حتى تتمكن من النشر.</p>
+        <p class="hint" id="write-hint">
+
+          يلزم تسجيل الدخول حتى تتمكن من النشر.
+
+        </p>
 
       </form>
 
     </section>
+
+    <!-- المنشورات والاستكشاف -->
 
     <section id="feed" class="feed-section">
 
@@ -147,6 +197,8 @@
       </div>
 
     </section>
+
+    <!-- الملف الشخصي -->
 
     <section class="profile-card" id="profile-panel" hidden>
 
@@ -188,7 +240,11 @@
 
           <p>الصورة الشخصية</p>
 
-          <div id="avatar-placeholder">لا توجد صورة شخصية</div>
+          <div id="avatar-placeholder">
+
+            لا توجد صورة شخصية
+
+          </div>
 
           <img
 
@@ -202,7 +258,11 @@
 
           >
 
-          <label for="avatar-file">اختر صورة شخصية</label>
+          <label for="avatar-file">
+
+            اختر صورة شخصية
+
+          </label>
 
           <input
 
@@ -222,7 +282,15 @@
 
           الاسم الظاهر
 
-          <input id="display-name" maxlength="40" placeholder="اسمك في بَوح">
+          <input
+
+            id="display-name"
+
+            maxlength="40"
+
+            placeholder="اسمك في بَوح"
+
+          >
 
         </label>
 
@@ -230,17 +298,223 @@
 
           نبذة قصيرة
 
-          <input id="bio" maxlength="160" placeholder="اكتب نبذة بسيطة عنك">
+          <input
+
+            id="bio"
+
+            maxlength="160"
+
+            placeholder="اكتب نبذة بسيطة عنك"
+
+          >
 
         </label>
 
-        <button class="btn btn-gold" type="submit">حفظ التعديلات</button>
+        <button class="btn btn-gold" type="submit">
+
+          حفظ التعديلات
+
+        </button>
 
       </form>
 
     </section>
 
+    <!-- الإشعارات -->
+
+    <section class="profile-card" id="notifications">
+
+      <div class="section-heading">
+
+        <div>
+
+          <small>ابقَ على اطلاع</small>
+
+          <h2>الإشعارات</h2>
+
+        </div>
+
+      </div>
+
+      <p class="hint">
+
+        ستظهر إشعارات التفاعل والمتابعات هنا عند تفعيل الميزة.
+
+      </p>
+
+    </section>
+
+    <!-- من نحن -->
+
+    <section class="profile-card" id="about">
+
+      <div class="section-heading">
+
+        <div>
+
+          <small>تعرف علينا</small>
+
+          <h2>من نحن؟</h2>
+
+        </div>
+
+      </div>
+
+      <p>
+
+        بَوح مساحة عربية للكلمات، تجمع محبي الخواطر والقصائد
+
+        والرسائل والاقتباسات في مكان واحد.
+
+      </p>
+
+      <p>
+
+        نؤمن أن لكل شخص كلمات تستحق أن تُقال،
+
+        وأن الكتابة وسيلة جميلة للتعبير والإبداع.
+
+      </p>
+
+    </section>
+
+    <!-- تواصل معنا -->
+
+    <section class="profile-card" id="contact">
+
+      <div class="section-heading">
+
+        <div>
+
+          <small>نسعد بتواصلك</small>
+
+          <h2>تواصل معنا</h2>
+
+        </div>
+
+      </div>
+
+      <p>للاستفسارات والاقتراحات، يمكنك التواصل معنا عبر:</p>
+
+      <p>
+
+        البريد الإلكتروني:
+
+        <a href="mailto:bawh.71@gmail.com">
+
+          bawh.71@gmail.com
+
+        </a>
+
+      </p>
+
+      <p>
+
+        تيك توك:
+
+        <a
+
+          href="https://www.tiktok.com/@bawhj?_r=1&_t=ZS-9CC1Tv6s0FZ"
+
+          target="_blank"
+
+          rel="noopener noreferrer"
+
+        >
+
+          @bawhj
+
+        </a>
+
+      </p>
+
+    </section>
+
+    <!-- الإعدادات -->
+
+    <section class="profile-card" id="settings">
+
+      <div class="section-heading">
+
+        <div>
+
+          <small>تحكم بتجربتك</small>
+
+          <h2>إعدادات المظهر</h2>
+
+        </div>
+
+      </div>
+
+      <label for="theme-select">اختر مظهر الموقع</label>
+
+      <select id="theme-select">
+
+        <option value="dark">الوضع الداكن</option>
+
+        <option value="light">الوضع الفاتح</option>
+
+        <option value="system">حسب مظهر الجهاز</option>
+
+      </select>
+
+      <p class="hint">
+
+        يمكنك تغيير المظهر في أي وقت.
+
+      </p>
+
+    </section>
+
   </main>
+
+  <!-- شريط التنقل السفلي -->
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+
+    <a href="#feed" class="bottom-nav-item">
+
+      <span>⌂</span>
+
+      <small>الرئيسية</small>
+
+    </a>
+
+    <a href="#feed" class="bottom-nav-item">
+
+      <span>⌕</span>
+
+      <small>استكشاف</small>
+
+    </a>
+
+    <a href="#write" class="bottom-nav-item bottom-nav-create">
+
+      <span>＋</span>
+
+      <small>اكتب</small>
+
+    </a>
+
+    <a href="#notifications" class="bottom-nav-item">
+
+      <span>♧</span>
+
+      <small>الإشعارات</small>
+
+    </a>
+
+    <a href="#profile-panel" class="bottom-nav-item">
+
+      <span>♙</span>
+
+      <small>حسابي</small>
+
+    </a>
+
+  </nav>
+
+  <!-- التذييل -->
 
   <footer>
 
@@ -248,13 +522,33 @@
 
     <p>كلماتك لها مكان.</p>
 
-    <small>© بَوح</small>
+    <div class="footer-links">
+
+      <a href="#about">من نحن</a>
+
+      <a href="#contact">تواصل معنا</a>
+
+      <a href="#settings">الإعدادات</a>
+
+    </div>
+
+    <small>© بَوح - جميع الحقوق محفوظة</small>
 
   </footer>
 
+  <!-- نافذة تسجيل الدخول -->
+
   <dialog id="auth-dialog">
 
-    <button class="dialog-close" id="close-auth" aria-label="إغلاق">×</button>
+    <button
+
+      class="dialog-close"
+
+      id="close-auth"
+
+      aria-label="إغلاق"
+
+    >×</button>
 
     <div class="section-heading">
 
@@ -274,7 +568,17 @@
 
         البريد الإلكتروني
 
-        <input type="email" id="auth-email" autocomplete="email" required>
+        <input
+
+          type="email"
+
+          id="auth-email"
+
+          autocomplete="email"
+
+          required
+
+        >
 
       </label>
 
@@ -282,7 +586,19 @@
 
         كلمة المرور
 
-        <input type="password" id="auth-password" minlength="8" autocomplete="current-password" required>
+        <input
+
+          type="password"
+
+          id="auth-password"
+
+          minlength="8"
+
+          autocomplete="current-password"
+
+          required
+
+        >
 
       </label>
 
@@ -294,13 +610,29 @@
 
       </label>
 
-      <button class="btn btn-gold full" id="auth-submit" type="submit">
+      <button
+
+        class="btn btn-gold full"
+
+        id="auth-submit"
+
+        type="submit"
+
+      >
 
         تسجيل الدخول
 
       </button>
 
-      <button class="text-button" type="button" id="toggle-auth">
+      <button
+
+        class="text-button"
+
+        type="button"
+
+        id="toggle-auth"
+
+      >
 
         ليس لديك حساب؟ أنشئ حسابًا
 
@@ -312,7 +644,19 @@
 
   </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- التنبيهات -->
+
+  <div
+
+    id="toast"
+
+    class="toast"
+
+    role="status"
+
+    aria-live="polite"
+
+  ></div>
 
 </body>
 
