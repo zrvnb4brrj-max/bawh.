@@ -1191,3 +1191,87 @@ dialog::backdrop{
     font-size:11px;
   }
 }
+
+/* إصلاحات وتوافق صفحة الحساب */
+
+.profile-page .public-avatar-wrap,
+.profile-page .profile-avatar-wrap{
+  position:relative;
+  width:112px;
+  height:112px;
+  max-width:112px;
+  flex:none;
+  margin-top:-56px;
+  margin-bottom:12px;
+}
+
+.profile-page .public-avatar,
+.profile-page .public-avatar-fallback{
+  display:block;
+  width:112px;
+  height:112px;
+  min-width:112px;
+  max-width:112px;
+  min-height:112px;
+  max-height:112px;
+  border-radius:50%;
+  object-fit:cover;
+  overflow:hidden;
+}
+
+.profile-page #avatar-preview,
+.profile-page #avatar-placeholder{
+  display:block;
+  width:86px;
+  height:86px;
+  min-width:86px;
+  max-width:86px;
+  min-height:86px;
+  max-height:86px;
+  border-radius:50%;
+  object-fit:cover;
+  overflow:hidden;
+  flex:none;
+}
+
+.profile-page #avatar-placeholder{
+  display:grid;
+  place-items:center;
+}
+
+.profile-page #avatar-file{
+  display:none;
+}
+
+.profile-page .profile-form{
+  width:100%;
+}
+
+.profile-page #profile-posts{
+  width:100%;
+  min-width:0;
+}
+
+.profile-page .profile-stats{
+  flex-wrap:wrap;
+}
+
+@media(max-width:700px){
+  .profile-page .public-avatar-wrap,
+  .profile-page .profile-avatar-wrap{
+    width:96px;
+    height:96px;
+    max-width:96px;
+    margin-top:-48px;
+  }
+
+  .profile-page .public-avatar,
+  .profile-page .public-avatar-fallback{
+    width:96px;
+    height:96px;
+    min-width:96px;
+    max-width:96px;
+    min-height:96px;
+    max-height:96px;
+  }
+}
