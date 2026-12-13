@@ -116,6 +116,87 @@
   }
 
   // =====================================
+  // إحصائيات الزوار
+  // =====================================
+
+  const VISITOR_ID_KEY = 'bawh-visitor-id';
+  let temporaryVisitorId = null;
+
+  function createVisitorId() {
+    if (window.crypto?.randomUUID) {
+      return window.crypto.randomUUID();
+    }
+
+    if (window.crypto?.getRandomValues) {
+      const bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+
+      return Array.from(bytes, byte =>
+        byte.toString(16).padStart(2, '0')
+      ).join('');
+    }
+
+    return 'visitor-' + Date.now() + '-' +
+      Math.random().toString(36).slice(2);
+  }
+
+  function getVisitorId() {
+    try {
+      let visitorId = localStorage.getItem(VISITOR_ID_KEY);
+
+      if (!visitorId) {
+        visitorId = createVisitorId();
+        localStorage.setItem(VISITOR_ID_KEY, visitorId);
+      }
+
+      return visitorId;
+    } catch (error) {
+      console.warn('visitor storage:', error);
+
+      if (!temporaryVisitorId) {
+        temporaryVisitorId = createVisitorId();
+      }
+
+      return temporaryVisitorId;
+    }
+  }
+
+  async function registerSiteVisit() {
+    const totalElement = $('visitor-total');
+    const uniqueElement = $('visitor-unique');
+
+    if (!totalElement || !uniqueElement) return;
+
+    try {
+      const visitorId = getVisitorId();
+
+      const { data, error } = await client.rpc(
+        'register_site_visit',
+        {
+          p_visitor_id: visitorId
+        }
+      );
+
+      if (error) throw error;
+
+      const stats = Array.isArray(data) ? data[0] : data;
+
+      if (!stats) {
+        throw new Error('لم يتم استلام بيانات الإحصائيات.');
+      }
+
+      totalElement.textContent =
+        Number(stats.total_visits).toLocaleString('ar-SA');
+
+      uniqueElement.textContent =
+        Number(stats.unique_visitors).toLocaleString('ar-SA');
+
+    } catch (error) {
+      console.error('register site visit:', error);
+    }
+  }
+
+  // =====================================
   // التنقل السفلي
   // =====================================
 
@@ -811,6 +892,9 @@
       console.error('session refresh:', error)
     );
   });
+
+  // تسجيل زيارة واحدة عند تحميل الصفحة
+  registerSiteVisit();
 
   refreshSession().catch(error => {
     console.error('initial load:', error);
