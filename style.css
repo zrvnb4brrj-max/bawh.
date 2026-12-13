@@ -774,6 +774,101 @@ dialog label{
   margin-top:8px;
 }
 
+/* إحصائيات الزوار */
+
+.visitor-stats{
+  margin-top:25px;
+  margin-bottom:55px;
+  padding:30px 25px;
+  background:var(--card-gradient);
+  border:1px solid var(--border);
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 12px 35px #0002;
+}
+
+.visitor-stats-heading small{
+  display:block;
+  color:var(--blue-soft);
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.visitor-stats-heading h2{
+  margin:0;
+  font-size:25px;
+  color:var(--text);
+}
+
+.visitor-stats-heading p{
+  margin:5px 0 22px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.visitor-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:520px;
+  margin:auto;
+}
+
+.visitor-stat{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:20px 12px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  min-width:0;
+}
+
+.visitor-stat-icon{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  margin-bottom:4px;
+  border-radius:12px;
+  background:#1677ff19;
+  color:var(--blue-bright);
+  font-size:22px;
+}
+
+.visitor-stat strong{
+  color:var(--blue-bright);
+  font-size:clamp(23px,5vw,32px);
+  font-weight:700;
+  line-height:1.4;
+  direction:ltr;
+  font-variant-numeric:tabular-nums;
+}
+
+.visitor-stat>span:last-child{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* الوضع الفاتح للإحصائيات */
+
+html[data-theme="light"] .visitor-stats{
+  background:linear-gradient(145deg,#fff,#f5f8fd);
+  box-shadow:0 10px 30px #1b37600c;
+}
+
+html[data-theme="light"] .visitor-stat{
+  background:#f1f6ff;
+  border-color:#dce8fa;
+}
+
+html[data-theme="light"] .visitor-stat-icon{
+  background:#1677ff12;
+}
+
 /* شريط التنقل السفلي */
 
 .bottom-nav{
@@ -1043,6 +1138,23 @@ dialog::backdrop{
   .profile-stats{
     gap:22px;
   }
+
+  .visitor-stats{
+    padding:24px 15px;
+    margin-bottom:40px;
+  }
+
+  .visitor-stats-heading h2{
+    font-size:22px;
+  }
+
+  .visitor-stats-grid{
+    gap:10px;
+  }
+
+  .visitor-stat{
+    padding:17px 8px;
+  }
 }
 
 @media(max-width:380px){
@@ -1065,5 +1177,17 @@ dialog::backdrop{
 
   .profile-stats{
     gap:15px;
+  }
+
+  .visitor-stats-grid{
+    gap:8px;
+  }
+
+  .visitor-stat{
+    padding:14px 5px;
+  }
+
+  .visitor-stat>span:last-child{
+    font-size:11px;
   }
 }
